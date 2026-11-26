@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colegio Montano Cortijo - Pizarra Digital de Danza (Cuarto Primaria)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,700;1,800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            montano: {
+              navy: '#15368A',
+              darkNavy: '#0F2766',
+              mediumBlue: '#3B66B3',
+              hoverBlue: '#2F5599',
+              gold: '#FACC15',
+              goldHover: '#EAB308',
+              bg: '#F1F5F9',
+              text: '#334155',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F1F5F9;
+      color: #334155;
+    }
+
+    /* Tarjeta institucional */
+    .montano-card {
+      background-color: #FFFFFF;
+      border-radius: 12px;
+      border-left: 6px solid #15368A;
+      box-shadow: 0 4px 14px rgba(15, 39, 102, 0.08);
+    }
+
+    /* Pestañas estilo carpeta institucional */
+    .tab-btn {
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+      border-bottom-left-radius: 4px;
+      border-bottom-right-radius: 4px;
+      font-weight: 700;
+      font-style: italic;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      transition: all 0.2s ease;
+    }
+
+    .tab-active {
+      background-color: #FACC15;
+      color: #15368A;
+      border-bottom: 4px solid #15368A;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .tab-inactive {
+      background-color: #3B66B3;
+      color: #FFFFFF;
+      border-bottom: 4px solid transparent;
+    }
+
+    .tab-inactive:hover {
+      background-color: #2F5599;
+    }
+
+    /* Estilos de impresión limpios */
+    @media print {
+      body {
+        background-color: #FFFFFF !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .montano-card {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1;
+        border-left: 6px solid #15368A !important;
+        break-inside: avoid;
+        margin-bottom: 1.5rem;
+      }
+      header {
+        background-color: #15368A !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ENCABEZADO INSTITUCIONAL SUPERIOR -->
+  <header class="bg-[#15368A] text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row items-center justify-between gap-3">
+      
+      <!-- Izquierda: Escudo Oficial y Nombre del Colegio -->
+      <div class="flex items-center gap-3.5 w-full lg:w-auto justify-center lg:justify-start">
+        <div class="flex-shrink-0 bg-white rounded-xl px-2 py-1.5 shadow-md border border-white/90 flex items-center justify-center" style="width: 72px; height: 82px;">
+          <svg viewBox="0 0 240 276" class="w-full h-full overflow-visible" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Escudo Oficial Colegio Montano Cortijo">
+            <defs>
+              <linearGradient id="cmcOuterBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0284C7"/>
+                <stop offset="50%" stop-color="#0A4D9C"/>
+                <stop offset="100%" stop-color="#1E40AF"/>
+              </linearGradient>
+              <linearGradient id="cmcGoldFill" x1="20%" y1="5%" x2="80%" y2="95%">
+                <stop offset="0%" stop-color="#FEF08A"/>
+                <stop offset="35%" stop-color="#FACC15"/>
+                <stop offset="80%" stop-color="#F59E0B"/>
+                <stop offset="100%" stop-color="#D97706"/>
+              </linearGradient>
+              <linearGradient id="cmcRibbonBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#07255A"/>
+                <stop offset="28%" stop-color="#0B3B82"/>
+                <stop offset="50%" stop-color="#10408A"/>
+                <stop offset="72%" stop-color="#0B3B82"/>
+                <stop offset="100%" stop-color="#07255A"/>
+              </linearGradient>
+              <filter id="cmcShadow" x="-12%" y="-12%" width="124%" height="124%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#07255A" flood-opacity="0.28"/>
+              </filter>
+              <path id="cmcRibbonCurve" d="M 30,174 Q 120,204 210,174"/>
+            </defs>
+
+            <path d="M 32,18 Q 120,34 208,18 L 208,120 C 208,176 158,208 120,222 C 82,208 32,176 32,120 Z"
+                  fill="url(#cmcOuterBlue)" filter="url(#cmcShadow)"/>
+            <path d="M 40,27 Q 120,42 200,27 L 200,119 C 200,169 154,199 120,212 C 86,199 40,169 40,119 Z"
+                  fill="#FFFFFF"/>
+            <path d="M 46,34 Q 120,48 194,34 L 194,118 C 194,163 151,191 120,203 C 89,191 46,163 46,118 Z"
+                  fill="#B45309"/>
+            <path d="M 49,37 Q 120,50 191,37 L 191,117 C 191,160 150,187 120,199 C 90,187 49,160 49,117 Z"
+                  fill="url(#cmcGoldFill)"/>
+            <path d="M 52,40 Q 120,52 188,40 L 188,88 Q 120,104 52,88 Z"
+                  fill="#FEF9C3" opacity="0.45"/>
+
+            <g filter="url(#cmcShadow)" transform="translate(0, 2) rotate(-2.5 120 112)">
+              <g fill="#0A4D9C" stroke="#0A4D9C" stroke-width="11" stroke-linejoin="miter" stroke-miterlimit="3">
+                <path d="M 111,88 L 111,72 L 99,64 L 68,64 L 56,74 L 56,130 L 68,140 L 99,140 L 111,132 L 111,116 L 93,116 L 93,124 L 74,124 L 74,80 L 93,80 L 93,88 Z"/>
+                <path d="M 121,140 L 121,64 L 139,64 L 154,96 L 169,64 L 187,64 L 187,140 L 169,140 L 169,95 L 154,124 L 139,95 L 139,140 Z"/>
+              </g>
+              <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5.5" stroke-linejoin="miter" stroke-miterlimit="3">
+                <path d="M 111,88 L 111,72 L 99,64 L 68,64 L 56,74 L 56,130 L 68,140 L 99,140 L 111,132 L 111,116 L 93,116 L 93,124 L 74,124 L 74,80 L 93,80 L 93,88 Z"/>
+                <path d="M 121,140 L 121,64 L 139,64 L 154,96 L 169,64 L 187,64 L 187,140 L 169,140 L 169,95 L 154,124 L 139,95 L 139,140 Z"/>
+              </g>
+              <g fill="#0A4D9C">
+                <path d="M 111,88 L 111,72 L 99,64 L 68,64 L 56,74 L 56,130 L 68,140 L 99,140 L 111,132 L 111,116 L 93,116 L 93,124 L 74,124 L 74,80 L 93,80 L 93,88 Z"/>
+                <path d="M 121,140 L 121,64 L 139,64 L 154,96 L 169,64 L 187,64 L 187,140 L 169,140 L 169,95 L 154,124 L 139,95 L 139,140 Z"/>
+              </g>
+            </g>
+
+            <g filter="url(#cmcShadow)">
+              <polygon points="18,148 44,158 38,180 15,168" fill="#051B42"/>
+              <polygon points="222,148 196,158 202,180 225,168" fill="#051B42"/>
+              <path d="M 18,148 Q 120,185 222,148 L 217,179 Q 120,216 23,179 Z"
+                    fill="url(#cmcRibbonBlue)" stroke="#FFFFFF" stroke-width="1.4"/>
+              <text fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="8.6" letter-spacing="0.45">
+                <textPath href="#cmcRibbonCurve" startOffset="50%" text-anchor="middle">EXCELENCIA HUMANA, ACADÉMICA Y FÍSICA</textPath>
+              </text>
+            </g>
+
+            <g fill="#0A4D9C">
+              <polygon points="62,230 64.4,235.5 70.4,236 65.8,239.9 67.2,245.7 62,242.6 56.8,245.7 58.2,239.9 53.6,236 59.6,235.5"/>
+              <polygon points="91,230 93.4,235.5 99.4,236 94.8,239.9 96.2,245.7 91,242.6 85.8,245.7 87.2,239.9 82.6,236 88.6,235.5"/>
+              <polygon points="120,230 122.4,235.5 128.4,236 123.8,239.9 125.2,245.7 120,242.6 114.8,245.7 116.2,239.9 111.6,236 117.6,235.5"/>
+              <polygon points="149,230 151.4,235.5 157.4,236 152.8,239.9 154.2,245.7 149,242.6 143.8,245.7 145.2,239.9 140.6,236 146.6,235.5"/>
+              <polygon points="178,230 180.4,235.5 186.4,236 181.8,239.9 183.2,245.7 178,242.6 172.8,245.7 174.2,239.9 169.6,236 175.6,235.5"/>
+            </g>
+
+            <text x="120" y="271" text-anchor="middle" fill="#0A4D9C"
+                  font-family="'Arial Black', Impact, sans-serif" font-weight="900" font-size="27" letter-spacing="2.8">
+              CORTIJO
+            </text>
+          </svg>
+        </div>
+        <div class="text-center lg:text-left">
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight uppercase text-white">
+            COLEGIO MONTANO CORTIJO
+          </h1>
+          <p class="text-xs sm:text-sm font-semibold italic text-[#FACC15]">
+            Pizarra Digital • Planificaciones Diarias — Danza
+          </p>
+        </div>
+      </div>
+
+      <!-- Centro: Caja de Metadatos del Curso -->
+      <div class="bg-[#0F2766]/85 border border-white/15 rounded-lg px-4 py-2 flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1 text-xs sm:text-sm shadow-inner w-full lg:w-auto">
+        <div>
+          <span class="text-[#FACC15] font-bold italic">Curso:</span>
+          <span class="text-white font-medium ml-1">Expresión Artística — Danza</span>
+        </div>
+        <span class="hidden sm:inline text-white/30">|</span>
+        <div>
+          <span class="text-[#FACC15] font-bold italic">Grado:</span>
+          <span class="text-white font-medium ml-1">Cuarto Primaria</span>
+        </div>
+        <span class="hidden sm:inline text-white/30">|</span>
+        <div>
+          <span class="text-[#FACC15] font-bold italic">Docente:</span>
+          <span class="text-white font-medium ml-1">Miss Rebeca Sian</span>
+        </div>
+        <span class="hidden sm:inline text-white/30">|</span>
+        <div>
+          <span class="text-[#FACC15] font-bold italic">Periodo:</span>
+          <span class="text-white font-bold ml-1">55 minutos</span>
+        </div>
+      </div>
+
+      <!-- Derecha: Botón Pantalla Completa -->
+      <div class="no-print flex-shrink-0">
+        <button id="fullscreenBtn" onclick="toggleFullScreen()" class="bg-[#FACC15] hover:bg-[#EAB308] text-[#15368A] font-bold italic text-xs sm:text-sm px-4 py-2.5 rounded-lg shadow transition flex items-center gap-2 cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+          <span id="fullscreenText">Pantalla Completa</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- BARRA DE PESTAÑAS PRINCIPALES Y TEMPORIZADOR DE PIZARRA -->
+  <div class="bg-[#E2E8F0]/80 border-b border-slate-300 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-3 pb-2 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      
+      <!-- Pestañas Principales -->
+      <nav class="flex flex-wrap gap-2" aria-label="Navegación de Planificaciones de Danza">
+        <button id="tab-danza" onclick="switchTab('danza')" class="tab-btn tab-active px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm cursor-pointer">
+          DANZA (CLASES 1–14)
+        </button>
+        <button id="tab-evaluacion-danza" onclick="switchTab('evaluacion-danza')" class="tab-btn tab-inactive px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm cursor-pointer">
+          EVALUACIÓN DANZA
+        </button>
+        <button id="tab-recuperacion" onclick="switchTab('recuperacion')" class="tab-btn tab-inactive px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm cursor-pointer">
+          RECUPERACIÓN
+        </button>
+        <button id="tab-imprimir" onclick="switchTab('imprimir')" class="tab-btn tab-inactive px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm cursor-pointer">
+          VISTA COMPLETA / IMPRIMIR
+        </button>
+      </nav>
+
+      <!-- Temporizador Rápido de Pizarra Digital (55 min o por momento) -->
+      <div class="bg-white border border-slate-300 rounded-xl px-3 py-1.5 flex items-center justify-between sm:justify-start gap-2.5 shadow-2xs">
+        <div class="flex items-center gap-1.5 text-xs font-bold text-[#15368A]">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#3B66B3]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>Reloj de Clase:</span>
+        </div>
+        <span id="timerDisplay" class="font-mono font-extrabold text-sm sm:text-base text-[#15368A] bg-slate-100 px-2.5 py-0.5 rounded border border-slate-200">55:00</span>
+        <div class="flex items-center gap-1">
+          <button onclick="toggleTimer()" id="timerToggleBtn" class="bg-[#15368A] hover:bg-[#0F2766] text-[#FACC15] text-xs font-bold px-2.5 py-1 rounded-lg transition cursor-pointer">
+            Iniciar
+          </button>
+          <button onclick="resetTimer(55)" class="bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold px-2 py-1 rounded-lg transition cursor-pointer" title="Reiniciar a 55 minutos">
+            55m
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- ==================== VISTA 1: PLANES DE DANZA (CLASES 1 A 14) ==================== -->
+    <section id="view-danza" class="space-y-5">
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 flex flex-col gap-3 no-print">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="bg-[#15368A] text-[#FACC15] text-xs font-extrabold italic uppercase px-2.5 py-1 rounded-md">
+              ÁREA • DANZA
+            </span>
+            <span class="text-xs sm:text-sm font-bold text-slate-600">
+              Selecciona la clase en orden (1–8 Desarrollo | 9–14 Ensayos):
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleShowAll('danza')" id="btn-all-danza" class="text-xs font-bold px-3 py-1.5 rounded-lg border border-[#15368A] text-[#15368A] hover:bg-blue-50 transition cursor-pointer">
+              Ver todas (14 clases)
+            </button>
+          </div>
+        </div>
+
+        <!-- Botones numerados Clase 1 a Clase 14 -->
+        <div id="danza-selector-bar" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2"></div>
+      </div>
+
+      <!-- Contenedor de la Tarjeta de Planificación de Danza -->
+      <div id="danza-plan-container" class="space-y-6"></div>
+    </section>
+
+    <!-- ==================== VISTA 2: EVALUACIÓN DE DANZA (100 PTS) ==================== -->
+    <section id="view-evaluacion-danza" class="space-y-8 hidden">
+      <div class="montano-card p-5 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-200 mb-6">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="bg-[#15368A] text-[#FACC15] text-xs font-extrabold italic uppercase px-2.5 py-0.5 rounded">ÁREA DANZA</span>
+              <span class="text-xs font-bold text-slate-500 uppercase">Cuarto Primaria • 14 Clases Dosificadas</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold italic uppercase text-[#15368A] tracking-tight">
+              EVALUACIÓN DE DANZA — DISTRIBUCIÓN DE 100 PUNTOS
+            </h2>
+          </div>
+          <span class="inline-flex items-center px-3.5 py-1.5 rounded-lg bg-[#15368A] text-[#FACC15] text-xs font-extrabold italic uppercase shadow-sm self-start sm:self-auto">
+            Total Danza: 100 Puntos
+          </span>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-700 mb-5 leading-relaxed bg-blue-50/70 border border-blue-200 rounded-xl p-3.5">
+          El punteo de <strong>Danza</strong> se distribuye en <strong>cuatro proyectos de 25 puntos cada uno</strong> (100 pts totales). Cada actividad práctica y cada sesión de ensayo cuenta con una rúbrica impresa que, una vez calificada, se archiva dentro del portafolio físico del estudiante:
+        </p>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-2xs">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#15368A] text-white uppercase italic text-xs">
+                <th class="py-3.5 px-4 font-extrabold w-52 border-r border-white/15 text-[#FACC15]">Proyecto (25 pts c/u)</th>
+                <th class="py-3.5 px-4 font-extrabold border-r border-white/15">¿Qué se evalúa y en qué clase se realiza?</th>
+                <th class="py-3.5 px-4 font-extrabold w-60 text-[#FACC15]">Desglose de Punteo</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              <!-- Proyecto 1 Danza -->
+              <tr class="hover:bg-blue-50/30 transition">
+                <td class="py-4 px-4 border-r border-slate-200 align-top bg-slate-50/60">
+                  <div class="font-extrabold italic uppercase text-[#15368A]">1. Aplicación Práctica</div>
+                  <span class="inline-block mt-1 px-2.5 py-0.5 rounded bg-[#15368A] text-[#FACC15] text-xs font-extrabold">25 Puntos</span>
+                </td>
+                <td class="py-4 px-4 border-r border-slate-200 align-top text-slate-700 leading-relaxed space-y-2">
+                  <p>Ejecución motora, ritmo, coordinación y expresión artística evaluada mediante rúbrica en <strong>5 prácticas clave</strong> de la fase de desarrollo:</p>
+                  <ul class="list-disc pl-4 space-y-1">
+                    <li><strong>Clase 1 — Secuencias rítmicas e imitación sonora:</strong> Precisión rítmica y sincronización de sonidos ambientales con movimiento corporal.</li>
+                    <li><strong>Clase 3 — Improvisación y ejercicios antagónicos:</strong> Dominio de contrarios (rápido/lento, pesado/ligero, tensión/relajación) y uso del espacio.</li>
+                    <li><strong>Clase 4 — Expresión corporal de emociones:</strong> Comunicación gestual y corporal de sentimientos sin palabras.</li>
+                    <li><strong>Clase 6 — Ejecución de danza tradicional guatemalteca:</strong> Aplicación de pasos folklóricos de la comunidad y regiones del país.</li>
+                    <li><strong>Clase 8 — Juego creativo de ritmos y tipos de danza:</strong> Adaptación corporal a distintos géneros dancísticos regionales y nacionales.</li>
+                  </ul>
+                </td>
+                <td class="py-4 px-4 align-top bg-blue-50/30 text-slate-800 space-y-1.5">
+                  <div class="font-bold text-[#15368A] text-xs uppercase">Valor por práctica (5 pts c/u):</div>
+                  <ul class="space-y-1 text-xs">
+                    <li>• <strong>Práctica Clase 1:</strong> 5 puntos</li>
+                    <li>• <strong>Práctica Clase 3:</strong> 5 puntos</li>
+                    <li>• <strong>Práctica Clase 4:</strong> 5 puntos</li>
+                    <li>• <strong>Práctica Clase 6:</strong> 5 puntos</li>
+                    <li>• <strong>Práctica Clase 8:</strong> 5 puntos</li>
+                  </ul>
+                  <div class="pt-1.5 border-t border-slate-200 font-extrabold text-[#15368A] text-xs">Subtotal: 25 pts</div>
+                  <div class="mt-2 bg-white border border-blue-200 border-l-4 border-l-[#3B66B3] rounded p-2 text-[11px] text-slate-700 leading-snug">
+                    <strong class="text-[#15368A]">Nota:</strong> Cada rúbrica calificada durante la clase se archiva en el portafolio.
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Proyecto 2 Danza -->
+              <tr class="hover:bg-blue-50/30 transition">
+                <td class="py-4 px-4 border-r border-slate-200 align-top bg-slate-50/60">
+                  <div class="font-extrabold italic uppercase text-[#15368A]">2. Portafolio</div>
+                  <span class="inline-block mt-1 px-2.5 py-0.5 rounded bg-[#15368A] text-[#FACC15] text-xs font-extrabold">25 Puntos</span>
+                </td>
+                <td class="py-4 px-4 border-r border-slate-200 align-top text-slate-700 leading-relaxed space-y-2">
+                  <p>Recopilación física en su folder de las hojas de trabajo, partituras gráficas y fichas de investigación elaboradas en clase:</p>
+                  <ul class="list-disc pl-4 space-y-1">
+                    <li><strong>Clase 2 — Hoja de trabajo <em>"Mi mapa de coordinación rítmica"</em>:</strong> Registro gráfico de secuencias corporales (palmas, pies, chasquidos).</li>
+                    <li><strong>Clase 5 — Partitura gráfica <em>"Melodía y movimiento"</em>:</strong> Representación visual de frases musicales suaves y acentuadas.</li>
+                    <li><strong>Clase 7 — Ficha ilustrada <em>"Danzas e identidad de Guatemala"</em>:</strong> Investigación breve y dibujo del traje/danza tradicional estudiada.</li>
+                    <li><strong>Clase 8 — Mapa conceptual <em>"Clasificación de las danzas"</em>:</strong> Cuadro comparativo de danzas folklóricas, populares y creativas.</li>
+                    <li><strong>Presentación del Folder Completo:</strong> Folder decorado, emplasticado, identificado y limpio al finalizar, conteniendo <strong>todas las hojas entregadas en total</strong> (4 evidencias + 5 rúbricas prácticas + 6 rúbricas de ensayos).</li>
+                  </ul>
+                </td>
+                <td class="py-4 px-4 align-top bg-blue-50/30 text-slate-800 space-y-1.5">
+                  <div class="font-bold text-[#15368A] text-xs uppercase">Valor por evidencia:</div>
+                  <ul class="space-y-1 text-xs">
+                    <li>• <strong>Mapa coordinación (C2):</strong> 5 puntos</li>
+                    <li>• <strong>Partitura gráfica (C5):</strong> 5 puntos</li>
+                    <li>• <strong>Ficha identidad cultural (C7):</strong> 5 puntos</li>
+                    <li>• <strong>Clasificación danzas (C8):</strong> 5 puntos</li>
+                    <li>• <strong>Folder decorado, emplasticado e identificado (con todas las hojas/rúbricas):</strong> 5 puntos</li>
+                  </ul>
+                  <div class="pt-1.5 border-t border-slate-200 font-extrabold text-[#15368A] text-xs">Subtotal: 25 pts</div>
+                </td>
+              </tr>
+
+              <!-- Proyecto 3 Danza -->
+              <tr class="hover:bg-amber-50/40 transition bg-amber-50/20">
+                <td class="py-4 px-4 border-r border-slate-200 align-top bg-amber-50/60">
+                  <div class="font-extrabold italic uppercase text-[#15368A]">3. Ensayos (6 Sesiones)</div>
+                  <span class="inline-block mt-1 px-2.5 py-0.5 rounded bg-[#15368A] text-[#FACC15] text-xs font-extrabold">25 Puntos</span>
+                </td>
+                <td class="py-4 px-4 border-r border-slate-200 align-top text-slate-700 leading-relaxed space-y-2">
+                  <p>Evaluación progresiva del montaje coreográfico en las <strong>Clases 9, 10, 11, 12, 13 y 14</strong>:</p>
+                  <ul class="list-disc pl-4 space-y-1">
+                    <li><strong>Clase 9 (Ensayo 1):</strong> Reconocimiento de la música, estructura y pasos base de la danza seleccionada.</li>
+                    <li><strong>Clase 10 (Ensayo 2):</strong> Repetición y precisión rítmica de las secuencias de pasos.</li>
+                    <li><strong>Clase 11 (Ensayo 3):</strong> Expresión corporal, postura y estilo propio de la danza.</li>
+                    <li><strong>Clase 12 (Ensayo 4):</strong> Desplazamientos, formaciones grupales y transiciones ordenadas.</li>
+                    <li><strong>Clase 13 (Ensayo 5 — Ensayo general):</strong> Pasada completa sin interrupciones con posiciones y entradas exactas.</li>
+                    <li><strong>Clase 14 (Ensayo 6 — Preparación final):</strong> Pulido técnico, energía escénica y cierre grupal.</li>
+                  </ul>
+                </td>
+                <td class="py-4 px-4 align-top bg-amber-50/50 text-slate-800 space-y-1.5">
+                  <div class="font-bold text-[#15368A] text-xs uppercase">Valor por ensayo:</div>
+                  <ul class="space-y-1 text-xs">
+                    <li>• <strong>Ensayo 1 (Clase 9):</strong> 4 puntos</li>
+                    <li>• <strong>Ensayo 2 (Clase 10):</strong> 4 puntos</li>
+                    <li>• <strong>Ensayo 3 (Clase 11):</strong> 4 puntos</li>
+                    <li>• <strong>Ensayo 4 (Clase 12):</strong> 4 puntos</li>
+                    <li>• <strong>Ensayo 5 (Clase 13):</strong> 4 puntos</li>
+                    <li>• <strong>Ensayo 6 (Clase 14):</strong> 5 puntos</li>
+                  </ul>
+                  <div class="pt-1.5 border-t border-amber-200 font-extrabold text-[#15368A] text-xs">Subtotal: 25 pts</div>
+                  <div class="mt-2 bg-white border border-amber-300 border-l-4 border-l-[#FACC15] rounded p-2 text-[11px] text-slate-700 leading-snug">
+                    <strong class="text-[#15368A]">Nota:</strong> Las hojas de rúbrica de los ensayos se archivan en el portafolio; las notas se actualizan conforme se trabajan las sesiones.
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Proyecto 4 Danza -->
+              <tr class="hover:bg-blue-50/30 transition">
+                <td class="py-4 px-4 border-r border-slate-200 align-top bg-slate-50/60">
+                  <div class="font-extrabold italic uppercase text-[#15368A]">4. Presentación Final</div>
+                  <span class="inline-block mt-1 px-2.5 py-0.5 rounded bg-[#FACC15] text-[#15368A] text-xs font-extrabold">25 Puntos</span>
+                </td>
+                <td class="py-4 px-4 border-r border-slate-200 align-top text-slate-700 leading-relaxed space-y-1.5">
+                  <p><strong>Puesta en escena final (fecha posterior a las 14 clases):</strong> Ejecución artística completa de la coreografía frente al público.</p>
+                  <p class="text-xs text-slate-600">Se califica: dominio técnico de pasos (5 pts), ritmo y sincronización grupal (5 pts), expresión corporal y proyección escénica (5 pts), manejo espacial y formaciones (5 pts) y vestuario/puntualidad (5 pts).</p>
+                </td>
+                <td class="py-4 px-4 align-top bg-blue-50/30 text-slate-800 space-y-1.5">
+                  <div class="font-bold text-[#15368A] text-xs uppercase">Evaluación de cierre:</div>
+                  <p class="text-xs">• <strong>Coreografía final:</strong> 25 puntos</p>
+                  <div class="pt-1.5 border-t border-slate-200 font-extrabold text-[#15368A] text-xs">Total Danza: 100 pts</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- LISTADO FINAL DE CONTROL DE NOTAS - DANZA (100 PTS) -->
+        <div class="mt-6 bg-slate-50 border border-slate-200 border-l-4 border-l-[#15368A] rounded-xl p-4 sm:p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-200 mb-4">
+            <h3 class="text-sm sm:text-base font-extrabold italic uppercase text-[#15368A]">
+              LISTADO FINAL DE ACTIVIDADES Y PUNTEO — DANZA CUARTO PRIMARIA (100 PUNTOS)
+            </h3>
+            <span class="inline-block bg-[#FACC15] text-[#15368A] text-xs font-extrabold italic uppercase px-3 py-1 rounded-md self-start sm:self-auto">
+              Suma Verificada = 100 Pts
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="bg-white border border-slate-200 rounded-lg p-3">
+              <div class="font-extrabold text-[#15368A] uppercase mb-1.5 border-b border-slate-100 pb-1">1. Aplicación Práctica (25 pts)</div>
+              <ul class="space-y-1 text-slate-700">
+                <li class="flex justify-between"><span>1. Práctica Clase 1 (Rúbrica)</span><strong>5 pts</strong></li>
+                <li class="flex justify-between"><span>2. Práctica Clase 3 (Rúbrica)</span><strong>5 pts</strong></li>
+                <li class="flex justify-between"><span>3. Práctica Clase 4 (Rúbrica)</span><strong>5 pts</strong></li>
+                <li class="flex justify-between"><span>4. Práctica Clase 6 (Rúbrica)</span><strong>5 pts</strong></li>
+                <li class="flex justify-between"><span>5. Práctica Clase 8 (Rúbrica)</span><strong>5 pts</strong></li>
+              </ul>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-lg p-3">
+              <div class="font-extrabold text-[#15368A] uppercase mb-1.5 border-b border-slate-100 pb-1">2. Portafolio Completo (25 pts)</div>
+              <ul class="space-y-1 text-slate-700">
+                <li class="flex justify-between"><span>6. Mapa coordinación (C2)</span><strong>5 pts</strong></li>
+                <li class="flex justify-between"><span>7. Partitura gráfica (C5)</span><strong>5 pts</strong></li>
+                <li class="flex justify-between"><span>8. Ficha identidad (C7)</span><strong>5 pts</strong></li>
+                <li class="flex justify-between"><span>9. Clasificación danzas (C8)</span><strong>5 pts</strong></li>
+                <li class="flex justify-between"><span>10. Folder + todas las hojas/rúbricas</span><strong>5 pts</strong></li>
+              </ul>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-lg p-3">
+              <div class="font-extrabold text-[#15368A] uppercase mb-1.5 border-b border-slate-100 pb-1">3. Ensayos (25 pts)</div>
+              <ul class="space-y-1 text-slate-700">
+                <li class="flex justify-between"><span>11. Ensayo 1 — C9 (Rúbrica)</span><strong>4 pts</strong></li>
+                <li class="flex justify-between"><span>12. Ensayo 2 — C10 (Rúbrica)</span><strong>4 pts</strong></li>
+                <li class="flex justify-between"><span>13. Ensayo 3 — C11 (Rúbrica)</span><strong>4 pts</strong></li>
+                <li class="flex justify-between"><span>14. Ensayo 4 — C12 (Rúbrica)</span><strong>4 pts</strong></li>
+                <li class="flex justify-between"><span>15. Ensayo 5 — C13 (Rúbrica)</span><strong>4 pts</strong></li>
+                <li class="flex justify-between"><span>16. Ensayo 6 — C14 (Rúbrica)</span><strong>5 pts</strong></li>
+              </ul>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-lg p-3 flex flex-col justify-between">
+              <div>
+                <div class="font-extrabold text-[#15368A] uppercase mb-1.5 border-b border-slate-100 pb-1">4. Presentación Final (25 pts)</div>
+                <ul class="space-y-1 text-slate-700">
+                  <li class="flex justify-between"><span>17. Coreografía Final</span><strong>25 pts</strong></li>
+                </ul>
+              </div>
+              <div class="mt-3 pt-2 border-t-2 border-[#15368A] flex justify-between items-center text-sm font-extrabold text-[#15368A]">
+                <span>TOTAL DANZA:</span>
+                <span class="bg-[#15368A] text-[#FACC15] px-2.5 py-0.5 rounded">100 PTS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 3: RECUPERACIÓN (DANZA) ==================== -->
+    <section id="view-recuperacion" class="space-y-6 hidden">
+      <!-- BLOQUE: RECUPERACIÓN DANZA -->
+      <div id="rec-block-danza" class="montano-card p-5 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-200">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="bg-[#15368A] text-[#FACC15] text-xs font-extrabold italic uppercase px-2.5 py-0.5 rounded">ÁREA DANZA</span>
+              <span class="text-xs font-bold text-slate-500 uppercase">Cuarto Primaria • Nivelación por Proyecto</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold italic uppercase text-[#15368A] tracking-tight">
+              ACTIVIDADES DE RECUPERACIÓN — DANZA (25 PUNTOS POR PROYECTO)
+            </h2>
+          </div>
+          <span class="inline-flex items-center px-3.5 py-1.5 rounded-lg bg-[#FACC15] text-[#15368A] text-xs font-extrabold italic uppercase shadow-sm self-start sm:self-auto">
+            4 Proyectos Recuperables
+          </span>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed bg-blue-50/70 border border-blue-200 rounded-xl p-3.5">
+          El estudiante realizará únicamente la actividad correspondiente al <strong>proyecto o proyectos pendientes de aprobación</strong> en el área de Danza. Cada actividad equivale a <strong>25 puntos</strong> y se evalúa mediante rúbrica física archivada en su portafolio:
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Recuperación Proyecto 1 Danza -->
+          <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-[#15368A] rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="bg-[#15368A] text-[#FACC15] text-xs font-extrabold italic uppercase px-2.5 py-1 rounded">
+                  Proyecto 1 • Aplicación Práctica (25 pts)
+                </span>
+                <span class="bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                  Prepara en Casa • Presenta en Clase
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-extrabold text-[#15368A]">
+                Secuencia Rítmica y de Contrarios en Vivo
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                El estudiante prepara en casa una secuencia corporal de <strong>16 tiempos</strong> y la presenta <strong>en vivo durante la clase</strong> frente a la docente (sin video), dividida en dos bloques:
+              </p>
+              <ul class="list-disc pl-4 space-y-1.5 text-xs sm:text-sm text-slate-700">
+                <li><strong>Primeros 8 tiempos (Percusión corporal y ritmo):</strong> Ejecuta una combinación de sonidos con su propio cuerpo (pies, muslos, palmas, chasquidos) marcando el pulso constante.</li>
+                <li><strong>Siguientes 8 tiempos (Movimientos antagónicos y expresión):</strong> Aplica contrastes de movimiento (rápido/lento, expansión/contracción, alto/bajo) comunicando dos emociones distintas con postura y gesto corporal.</li>
+              </ul>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-lg p-3 text-xs space-y-1">
+              <div class="font-extrabold text-[#15368A] uppercase">Criterios de Evaluación (25 pts):</div>
+              <p class="text-slate-600">• Pulso y precisión en percusión corporal de 8 tiempos (8 pts) • Aplicación clara de movimientos antagónicos (8 pts) • Expresión corporal emocional (5 pts) • Seguridad y dominio escénico en clase (4 pts).</p>
+            </div>
+          </div>
+
+          <!-- Recuperación Proyecto 2 Danza -->
+          <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-[#3B66B3] rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="bg-[#15368A] text-[#FACC15] text-xs font-extrabold italic uppercase px-2.5 py-1 rounded">
+                  Proyecto 2 • Portafolio (25 pts)
+                </span>
+                <span class="bg-blue-100 text-[#15368A] border border-blue-200 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                  Elaboración en Casa o Aula
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-extrabold text-[#15368A]">
+                Minilibro Desplegable "Mi Bitácora Dancística"
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Elabora un <strong>minilibro acordeón de 4 paneles</strong> en hojas tamaño carta, entregado dentro de su <strong>folder decorado, emplasticado e identificado</strong>, con los siguientes contenidos:
+              </p>
+              <ul class="list-disc pl-4 space-y-1.5 text-xs sm:text-sm text-slate-700">
+                <li><strong>Panel 1 — El cuerpo y el espacio en la danza:</strong> Esquema ilustrado de los niveles espaciales (alto, medio y bajo) y un ejemplo dibujado de movimientos opuestos/antagónicos (fuerte/suave o rápido/lento).</li>
+                <li><strong>Panel 2 — La danza como lenguaje de emociones:</strong> Ilustración de dos posturas corporales expresivas explicando qué sentimiento comunica cada una y qué tipo de música (alegre, melancólica o enérgica) la acompaña.</li>
+                <li><strong>Panel 3 — Identidad cultural:</strong> Ilustración y 3 datos de una danza tradicional guatemalteca.</li>
+                <li><strong>Panel 4 — Clasificación de las danzas:</strong> Cuadro comparativo ilustrado de danzas folklóricas, populares y creativas.</li>
+              </ul>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-lg p-3 text-xs space-y-1">
+              <div class="font-extrabold text-[#15368A] uppercase">Criterios de Evaluación (25 pts):</div>
+              <p class="text-slate-600">• Panel 1 niveles y opuestos (5 pts) • Panel 2 emociones y música (5 pts) • Panel 3 danza tradicional (5 pts) • Panel 4 clasificación (5 pts) • Folder decorado, emplasticado, identificado y limpio (5 pts).</p>
+            </div>
+          </div>
+
+          <!-- Recuperación Proyecto 3 Danza -->
+          <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-[#FACC15] rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="bg-[#15368A] text-[#FACC15] text-xs font-extrabold italic uppercase px-2.5 py-1 rounded">
+                  Proyecto 3 • Ensayos (25 pts)
+                </span>
+                <span class="bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                  En Casa (Video) o en Aula
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-extrabold text-[#15368A]">
+                Guía Coreográfica Ilustrada + Pasada Técnica
+              </h3>
+              <ul class="list-disc pl-4 space-y-1.5 text-xs sm:text-sm text-slate-700">
+                <li><strong>Opción en casa (Si faltó a ensayos):</strong> Graba un video ejecutando la secuencia completa de la coreografía oficial con la pista musical del curso, demostrando dominio de pasos, braceo y postura.</li>
+                <li><strong>Opción en aula (Ensayo de nivelación):</strong> Realiza una pasada completa guiada por la docente marcando los conteos de 8 tiempos y explicando oralmente sus cambios de posición y formación grupal.</li>
+              </ul>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-lg p-3 text-xs space-y-1">
+              <div class="font-extrabold text-[#15368A] uppercase">Criterios de Evaluación (25 pts):</div>
+              <p class="text-slate-600">• Memorización completa de secuencias (8 pts) • Sincronización rítmica con la pista oficial (7 pts) • Precisión de desplazamientos y formaciones (5 pts) • Postura y energía corporal (5 pts).</p>
+            </div>
+          </div>
+
+          <!-- Recuperación Proyecto 4 Danza -->
+          <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-[#15368A] rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="bg-[#15368A] text-[#FACC15] text-xs font-extrabold italic uppercase px-2.5 py-1 rounded">
+                  Proyecto 4 • Presentación Final (25 pts)
+                </span>
+                <span class="bg-blue-100 text-[#15368A] border border-blue-200 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                  Presentación Presencial en Aula
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-extrabold text-[#15368A]">
+                Muestra Escénica Individual con Ficha de Identidad
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <strong>En aula (Frente a la docente o grupo reducido):</strong> Presenta la coreografía completa utilizando el vestuario o accesorio acordado, acompañado de una breve introducción oral (30 segundos) sobre el significado cultural o expresivo de la danza interpretada.
+              </p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-lg p-3 text-xs space-y-1">
+              <div class="font-extrabold text-[#15368A] uppercase">Criterios de Evaluación (25 pts):</div>
+              <p class="text-slate-600">• Introducción oral clara sobre la danza (5 pts) • Dominio técnico y ritmo continuo (8 pts) • Expresión facial, proyección y saludo final (7 pts) • Vestuario/accesorio y puntualidad (5 pts).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 4: VISTA IMPRIMIBLE COMPLETA ==================== -->
+    <section id="view-imprimir" class="space-y-6 hidden">
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold italic uppercase text-[#15368A]">
+            EXPEDIENTE COMPLETO DE PLANIFICACIÓN — DANZA CUARTO PRIMARIA
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Contiene las 14 clases de Danza, el desglose de evaluación de 100 puntos y el Plan de Recuperación listo para imprimir o guardar PDF.
+          </p>
+        </div>
+        <button onclick="window.print()" class="bg-[#15368A] hover:bg-[#0F2766] text-white font-bold italic text-xs sm:text-sm px-5 py-2.5 rounded-lg shadow transition flex items-center gap-2 self-start sm:self-auto cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#FACC15]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Imprimir / Guardar PDF
+        </button>
+      </div>
+
+      <div id="print-all-container" class="space-y-6"></div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+      <p class="font-semibold text-[#15368A]">Colegio Montano Cortijo — Área de Expresión Artística (Danza)</p>
+      <p>Planificaciones Diarias • Cuarto Primaria • Ciclo Escolar 2027</p>
+    </div>
+  </footer>
+
+  <!-- LÓGICA DE DATOS E INTERACTIVIDAD -->
+  <script>
+    const COMP_CUARTO_1 = "Aplica los principios rectores de las disciplinas artísticas en sus tareas cotidianas.";
+    const COMP_CUARTO_2 = "Utiliza los diversos lenguajes artísticos para expresar sus emociones, sentimientos y pensamientos.";
+    const COMP_CUARTO_3 = "Aplica con pertinencia los conocimientos y las técnicas de las artes y los saberes tradicionales de su comunidad.";
+
+    const IND_DANZA_1 = "Expresa, oralmente, por medio de gestos y de movimientos, su nivel de percepción.";
+    const IND_DANZA_2 = "Aplica los principios del movimiento en las actividades de danza en las que participa.";
+    const IND_DANZA_3 = "Utiliza la danza y las artes escénicas como medio de expresión de sus sentimientos.";
+    const IND_DANZA_4 = "Utiliza sus conocimientos de ritmo y movimiento al participar en eventos de danza y teatro en su comunidad, región y país.";
+
+    const planesDanza = [
+      {
+        area: "Danza",
+        clase: 1,
+        fase: "Desarrollo",
+        tema: "Percepción del entorno y ritmo",
+        competencia: COMP_CUARTO_1,
+        indicador: IND_DANZA_1,
+        contenido: "Imitación vocal de sonidos del ambiente y ejecución de movimientos corporales siguiendo secuencias rítmicas.",
+        habilidadesBlandas: [
+          "Atención auditiva y concentración rítmica",
+          "Coordinación corporal y respuesta rápida a estímulos",
+          "Seguridad expresiva y trabajo en equipo"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 5: Buscar Primero Entender, Luego Ser Entendido",
+          explicacion: "Aplica porque los estudiantes escuchan con atención cada patrón sonoro y el cambio de tempo antes de responder con su voz y su cuerpo."
+        },
+        materiales: [
+          "Bocina con pistas rítmicas instrumentales de distintos tiempos (4/4 y 3/4)",
+          "Pandero o claves docentes",
+          "Tarjetas de acciones rítmicas (caminar, girar, saltar, congelar)"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 12,
+            actividades: [
+              "<strong>Enganche (6 min) — \"Semáforo rítmico y sonoro\":</strong> La docente marca distintos ritmos con el pandero acompañados de sonidos vocales (<em>\"tic-tac\"</em> lento, <em>\"rum-rum\"</em> rápido, <em>\"shhh\"</em> pausa) y los alumnos ajustan su caminata y postura al instante.",
+              "<strong>Explicación teórica (6 min):</strong> Qué es el <em>pulso</em>, el <em>acento</em> y la <em>secuencia rítmica</em> en la danza: cómo nuestro oído capta los sonidos del entorno y los convierte en pasos organizados."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 15,
+            actividades: [
+              "<strong>\"Código de 4 tiempos\":</strong> Cada estudiante crea y practica una secuencia personal de 4 tiempos combinando un sonido vocal corto con un movimiento definido (Tiempo 1: paso + <em>\"¡pa!\"</em>, Tiempo 2: giro + <em>\"¡uuu!\"</em>, Tiempo 3: salto + <em>\"¡hop!\"</em>, Tiempo 4: pose congelada)."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 18,
+            actividades: [
+              "<strong>\"Cadena rítmica en movimiento\":</strong> Organizados en equipos de 4 o 5 integrantes, enlazan los códigos de cada compañero para formar una frase coreográfica continua de 16 tiempos que ejecutan al unísono siguiendo la música."
+            ]
+          },
+          {
+            nombre: "4. Plenaria",
+            tiempo: 10,
+            actividades: [
+              "Cada equipo presenta su cadena rítmica frente al grupo; los compañeros identifican qué movimientos y sonidos estuvieron más sincronizados."
+            ]
+          }
+        ],
+        evaluacion: [
+          {
+            proyecto: "Proyecto 1 — Aplicación Práctica (5 pts de 25 pts)",
+            detalle: "Rúbrica práctica: reproduce sonidos vocales y ejecuta secuencias rítmicas corporales manteniendo el pulso y la coordinación."
+          }
+        ]
+      },
+      {
+        area: "Danza",
+        clase: 2,
+        fase: "Desarrollo",
+        tema: "Ritmo y coordinación grupal",
+        competencia: COMP_CUARTO_1,
+        indicador: IND_DANZA_2,
+        contenido: "Comunicación mediante secuencias rítmicas realizadas con diferentes partes del cuerpo.",
+        habilidadesBlandas: [
+          "Coordinación visomotora y auditiva",
+          "Trabajo colaborativo y escucha mutua",
+          "Responsabilidad en el rol de líder rítmico"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 6: Sinergizar",
+          explicacion: "Aplica en el ensamble de percusión corporal grupal, donde cada subgrupo aporta un ritmo distinto (pies, palmas, muslos) que al unirse crea una armonía superior."
+        },
+        materiales: [
+          "Hoja de trabajo impresa: \"Mi mapa de coordinación rítmica\"",
+          "Lápiz, crayones y marcadores",
+          "Bocina con música instrumental de pulso marcado (4/4)"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 12,
+            actividades: [
+              "<strong>Enganche (6 min) — \"Teléfono rítmico\":</strong> En fila, pasan un patrón de palmadas y zapateos de compañero en compañero hasta el final.",
+              "<strong>Explicación teórica (6 min):</strong> La <em>percusión corporal</em> como lenguaje de comunicación rítmica utilizando distintos planos del cuerpo."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 18,
+            actividades: [
+              "<strong>Práctica individual (6 min):</strong> Ejecución de secuencias combinadas (1: pies, 2: muslos, 3: palmas, 4: chasquidos) aumentando gradualmente la velocidad.",
+              "<strong>Evidencia escrita (12 min) — Hoja de trabajo \"Mi mapa de coordinación rítmica\":</strong> Diseñan y colorean una secuencia propia de 8 tiempos usando íconos de partes del cuerpo."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 15,
+            actividades: [
+              "<strong>\"Orquesta corporal por equipos\":</strong> En grupos de 4 o 5, unen las secuencias de sus hojas de trabajo para crear una coreografía rítmica sin música (solo sonidos del cuerpo)."
+            ]
+          },
+          {
+            nombre: "4. Plenaria",
+            tiempo: 10,
+            actividades: [
+              "Presentación de cada orquesta corporal frente a la clase y archivo de la hoja de trabajo en el portafolio."
+            ]
+          }
+        ],
+        evaluacion: [
+          {
+            proyecto: "Proyecto 2 — Portafolio (5 pts de 25 pts)",
+            detalle: "Hoja de trabajo 'Mi mapa de coordinación rítmica' completa, ordenada y archivada en su portafolio."
+          }
+        ]
+      },
+      {
+        area: "Danza",
+        clase: 3,
+        fase: "Desarrollo",
+        tema: "Principios del movimiento e improvisación",
+        competencia: COMP_CUARTO_1,
+        indicador: IND_DANZA_2,
+        contenido: "Ejercicios corporales, movimientos imitativos, espontáneos y creativos; ejercicios antagónicos y uso adecuado del espacio.",
+        habilidadesBlandas: [
+          "Flexibilidad cognitiva y creatividad espontánea",
+          "Respeto por las trayectorias espaciales de los demás",
+          "Autoconfianza al improvisar"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 1: Ser Proactivo",
+          explicacion: "Aplica porque los alumnos toman decisiones creativas inmediatas durante la improvisación, eligiendo cómo transformar un movimiento en su opuesto (antagónico) con control espacial."
+        },
+        materiales: [
+          "Tarjetas de conceptos antagónicos (Rápido/Lento, Alto/Bajo, Expansión/Contracción, Fuerte/Suave)",
+          "Conos o marcas de delimitación espacial",
+          "Música instrumental variada"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 12,
+            actividades: [
+              "<strong>Enganche (6 min) — \"El espejo rebelde\":</strong> En parejas, uno hace un movimiento y el otro hace exactamente lo opuesto (si sube, el otro baja; si va rápido, va lento).",
+              "<strong>Explicación teórica (6 min):</strong> Qué son los <em>movimientos antagónicos</em> (opuestos), la <em>improvisación creativa</em> y el manejo del <em>espacio parcial y total</em>."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 15,
+            actividades: [
+              "<strong>\"Improvisación guiada por contrastes\":</strong> Se desplazan por todo el salón sin chocar; cuando la docente muestra una tarjeta antagónica, cambian inmediatamente la cualidad de su movimiento."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 18,
+            actividades: [
+              "<strong>\"Máquina de contrastes\":</strong> En equipos de 5, crean una escultura en movimiento donde la mitad del grupo ejecuta movimientos rápidos y expandidos mientras la otra mitad realiza movimientos lentos y contraídos."
+            ]
+          },
+          {
+            nombre: "4. Plenaria",
+            tiempo: 10,
+            actividades: [
+              "Muestra grupal y reflexión: ¿qué movimiento antagónico requiere mayor control muscular (el rápido o el lento)?"
+            ]
+          }
+        ],
+        evaluacion: [
+          {
+            proyecto: "Proyecto 1 — Aplicación Práctica (5 pts de 25 pts)",
+            detalle: "Rúbrica práctica: aplica ejercicios antagónicos, improvisación espontánea y uso adecuado del espacio compartido."
+          }
+        ]
+      },
+      {
+        area: "Danza",
+        clase: 4,
+        fase: "Desarrollo",
+        tema: "Expresión corporal y emocional",
+        competencia: COMP_CUARTO_2,
+        indicador: IND_DANZA_3,
+        contenido: "Utilización del cuerpo para comunicar ideas, sensaciones, sentimientos y emociones mediante actividades de danza y teatro.",
+        habilidadesBlandas: [
+          "Inteligencia emocional y empatía",
+          "Comunicación no verbal efectiva",
+          "Respeto ante la expresión artística de los compañeros"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 5: Buscar Primero Entender, Luego Ser Entendido",
+          explicacion: "Aplica al observar e interpretar el lenguaje corporal de sus compañeros para comprender qué emoción comunican antes de emitir una opinión."
+        },
+        materiales: [
+          "Tarjetas de emociones y sensaciones (alegría, nostalgia, valentía, calma, sorpresa, entusiasmo)",
+          "Pañuelos o mascadas de colores",
+          "Música instrumental emotiva (melodías alegres, melancólicas y épicas)"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 12,
+            actividades: [
+              "<strong>Enganche (6 min) — \"Postura que habla\":</strong> La maestra adopta distintas posturas corporales sin hablar y los estudiantes describen qué emoción parece sentir.",
+              "<strong>Explicación teórica (6 min):</strong> El cuerpo como canal de expresión emocional: cómo la postura de la espalda, la mirada y la energía de los brazos comunican sentimientos."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 15,
+            actividades: [
+              "<strong>\"Danza de los estados de ánimo\":</strong> Con un pañuelo y al cambio de tres fragmentos musicales distintos, cada estudiante expresa mediante danza libre la emoción que le inspira cada melodía."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 18,
+            actividades: [
+              "<strong>\"Historia danzada sin palabras\":</strong> En grupos de 4, reciben una tarjeta con una situación cotidiana (ej. reencuentro de amigos, superar un reto) y la representan en 30 segundos usando únicamente danza y expresión gestual."
+            ]
+          },
+          {
+            nombre: "4. Plenaria",
+            tiempo: 10,
+            actividades: [
+              "Presentación de cada historia danzada y diálogo sobre cómo el movimiento permite expresar sentimientos difíciles de decir con palabras."
+            ]
+          }
+        ],
+        evaluacion: [
+          {
+            proyecto: "Proyecto 1 — Aplicación Práctica (5 pts de 25 pts)",
+            detalle: "Rúbrica práctica: utiliza postura, gestualidad y movimiento fluido para comunicar emociones e ideas."
+          }
+        ]
+      },
+      {
+        area: "Danza",
+        clase: 5,
+        fase: "Desarrollo",
+        tema: "Ritmo y armonización musical",
+        competencia: COMP_CUARTO_2,
+        indicador: IND_DANZA_3,
+        contenido: "Realización de actividades rítmico-corporales acompañadas de melodías y armonías musicales.",
+        habilidadesBlandas: [
+          "Sensibilidad auditiva y musicalidad",
+          "Concentración y seguimiento de frases musicales",
+          "Cooperación en parejas"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 2: Comenzar con un Fin en Mente",
+          explicacion: "Aplica cuando los estudiantes diseñan primero su partitura gráfica visualizando el inicio, clímax y cierre de la frase musical antes de bailarla."
+        },
+        materiales: [
+          "Hoja de trabajo impresa: \"Partitura gráfica: Melodía y movimiento\"",
+          "Crayones o marcadores de colores",
+          "Bocina con piezas musicales con frases marcadas (marimba instrumental y música clásica ligera)"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 12,
+            actividades: [
+              "<strong>Enganche (6 min) — \"Dibujando la música en el aire\":</strong> Con el dedo índice siguen el contorno de la melodía (sube si es aguda, baja si es grave, vibra si hay trémolo).",
+              "<strong>Explicación teórica (6 min):</strong> Diferencia entre <em>ritmo</em> (el pulso constante) y <em>melodía/armonía</em> (el dibujo musical que guía la fluidez del movimiento)."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 18,
+            actividades: [
+              "<strong>Evidencia escrita (12 min) — Hoja de trabajo \"Partitura gráfica: Melodía y movimiento\":</strong> Escuchan un fragmento de 16 tiempos y dibujan líneas onduladas, puntos y espirales que representan la melodía y su movimiento.",
+              "<strong>Lectura corporal (6 min):</strong> Cada alumno baila siguiendo su propia partitura gráfica."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 15,
+            actividades: [
+              "<strong>\"Dúos en armonía\":</strong> En parejas, intercambian sus partituras gráficas y crean una frase coreográfica sincronizada de 16 tiempos que combine ambos dibujos."
+            ]
+          },
+          {
+            nombre: "4. Plenaria",
+            tiempo: 10,
+            actividades: [
+              "Parejas voluntarias muestran su partitura y ejecutan su secuencia armonizada; archivan la ficha en su portafolio."
+            ]
+          }
+        ],
+        evaluacion: [
+          {
+            proyecto: "Proyecto 2 — Portafolio (5 pts de 25 pts)",
+            detalle: "Hoja de trabajo 'Partitura gráfica: Melodía y movimiento' completa y archivada en el portafolio."
+          }
+        ]
+      },
+      {
+        area: "Danza",
+        clase: 6,
+        fase: "Desarrollo",
+        tema: "Creación musical y danzas tradicionales",
+        competencia: COMP_CUARTO_2,
+        indicador: IND_DANZA_3,
+        contenido: "Elaboración de creaciones musicales propias o colectivas y ejecución de danzas de la comunidad y otras regiones del país.",
+        habilidadesBlandas: [
+          "Valoración del patrimonio cultural guatemalteco",
+          "Trabajo en equipo y coordinación colectiva",
+          "Creatividad rítmica"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 6: Sinergizar",
+          explicacion: "Aplica al combinar el acompañamiento rítmico creado por un grupo de compañeros con los pasos tradicionales de son guatemalteco ejecutados por el resto."
+        },
+        materiales: [
+          "Instrumentos de percusión menor (chinchines, claves, panderos, maracas)",
+          "Música de son tradicional guatemalteco en marimba",
+          "Pañuelos o sombreros de utilería básica"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 12,
+            actividades: [
+              "<strong>Enganche (6 min) — \"El paso del son\":</strong> Escuchan un fragmento de marimba tradicional y marcan el paso básico de zapateado suave y valseado.",
+              "<strong>Explicación teórica (6 min):</strong> Las <em>danzas tradicionales de Guatemala</em> como expresión viva de nuestras comunidades y su acompañamiento musical."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 15,
+            actividades: [
+              "<strong>\"Dominio del paso tradicional\":</strong> Práctica individual de tres pasos básicos de danza folklórica guatemalteca (paso cruzado, valseado lateral y giro con pañuelo)."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 18,
+            actividades: [
+              "<strong>\"Ensamble folklórico colectivo\":</strong> La mitad de cada equipo crea un acompañamiento rítmico con chinchines y claves mientras la otra mitad ejecuta la secuencia de danza tradicional; luego invierten roles."
+            ]
+          },
+          {
+            nombre: "4. Plenaria",
+            tiempo: 10,
+            actividades: [
+              "Ronda folklórica general con todos los equipos y comentario sobre la alegría de nuestras tradiciones."
+            ]
+          }
+        ],
+        evaluacion: [
+          {
+            proyecto: "Proyecto 1 — Aplicación Práctica (5 pts de 25 pts)",
+            detalle: "Rúbrica práctica: ejecuta pasos de danza tradicional con ritmo y participa en el ensamble musical colectivo."
+          }
+        ]
+      },
+      {
+        area: "Danza",
+        clase: 7,
+        fase: "Desarrollo",
+        tema: "La danza y la identidad cultural",
+        competencia: COMP_CUARTO_2,
+        indicador: IND_DANZA_3,
+        contenido: "Valoración de la danza como expresión de la identidad, las tradiciones y los sentimientos de los pueblos.",
+        habilidadesBlandas: [
+          "Respeto intercultural y sentido de pertenencia",
+          "Pensamiento reflexivo y apreciación estética",
+          "Comunicación oral clara"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 4: Pensar Ganar-Ganar",
+          explicacion: "Aplica al reconocer que todas las regiones y culturas del país aportan danzas valiosas que enriquecen nuestra identidad nacional sin discriminar ninguna manifestación."
+        },
+        materiales: [
+          "Láminas o proyección de danzas tradicionales de Guatemala (Baile del Venado, Rabinal Achí, Danza de los Moros, Punta Garífuna)",
+          "Hoja de trabajo impresa: \"Danzas e identidad de Guatemala\"",
+          "Crayones y marcadores"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 12,
+            actividades: [
+              "<strong>Enganche (6 min) — \"Viaje por Guatemala en 4 ritmos\":</strong> Observan imágenes y escuchan 4 fragmentos musicales de distintas regiones del país (Altiplano, Verapaces, Costa Sur, Caribe).",
+              "<strong>Explicación teórica (6 min):</strong> Cómo la danza guarda la historia, los valores, la vestimenta y los sentimientos de cada pueblo."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 18,
+            actividades: [
+              "<strong>Evidencia escrita (14 min) — Hoja de trabajo \"Danzas e identidad de Guatemala\":</strong> Colorean la vestimenta tradicional de una danza guatemalteca y escriben 3 datos sobre qué representa y qué sentimiento transmite.",
+              "<strong>Postura representativa (4 min):</strong> Adoptan la postura característica de la danza elegida."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 15,
+            actividades: [
+              "<strong>\"Galería viviente cultural\":</strong> En equipos de 4, preparan una breve exposición de 1 minuto mostrando sus fichas y ejecutando un saludo o paso representativo de la región asignada."
+            ]
+          },
+          {
+            nombre: "4. Plenaria",
+            tiempo: 10,
+            actividades: [
+              "Exposición breve de los equipos y archivo de la ficha en el portafolio."
+            ]
+          }
+        ],
+        evaluacion: [
+          {
+            proyecto: "Proyecto 2 — Portafolio (5 pts de 25 pts)",
+            detalle: "Ficha 'Danzas e identidad de Guatemala' coloreada, con información completa y archivada en el portafolio."
+          }
+        ]
+      },
+      {
+        area: "Danza",
+        clase: 8,
+        fase: "Desarrollo",
+        tema: "Ritmo, creatividad y tipos de danza",
+        competencia: COMP_CUARTO_3,
+        indicador: IND_DANZA_4,
+        contenido: "Aplicación del ritmo musical al movimiento corporal, juegos creativos y clasificación de las danzas de la región y del país.",
+        habilidadesBlandas: [
+          "Pensamiento analítico y clasificación",
+          "Adaptabilidad rítmica",
+          "Cooperación lúdica"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 3: Poner Primero lo Primero",
+          explicacion: "Aplica al organizar correctamente las características de cada tipo de danza en su mapa conceptual antes de pasar al reto práctico de cambio de ritmos."
+        },
+        materiales: [
+          "Hoja de trabajo impresa: \"Clasificación de las danzas\"",
+          "Crayones y lápiz",
+          "Mezcla musical con 3 estilos (folklórica tradicional, popular/moderna, creativa/contemporánea)"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 12,
+            actividades: [
+              "<strong>Enganche (6 min) — \"Cambio de canal dancístico\":</strong> Al sonar la música, bailan según el estilo que suena (tradicional, moderno o libre) cambiando instantáneamente.",
+              "<strong>Explicación teórica (6 min):</strong> Clasificación básica: <em>danzas tradicionales/folklóricas</em>, <em>danzas populares</em> y <em>danza creativa/académica</em>."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 18,
+            actividades: [
+              "<strong>Evidencia escrita (13 min) — Hoja de trabajo \"Clasificación de las danzas\":</strong> Completan un mapa conceptual ilustrando un ejemplo de cada categoría de danza.",
+              "<strong>Verificación (5 min):</strong> Revisan que su portafolio tenga las 4 hojas de trabajo completas y ordenadas."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 15,
+            actividades: [
+              "<strong>\"Reto creativo de fusión\":</strong> En equipos de 4, crean una secuencia de 16 tiempos que comience con un paso folklórico y se transforme creativamente en un paso moderno."
+            ]
+          },
+          {
+            nombre: "4. Plenaria",
+            tiempo: 10,
+            actividades: [
+              "Muestra de las fusiones creativas por equipo y archivo de la cuarta evidencia en el portafolio."
+            ]
+          }
+        ],
+        evaluacion: [
+          {
+            proyecto: "Proyecto 1 — Aplicación Práctica (5 pts de 25 pts)",
+            detalle: "Rúbrica práctica: aplica el ritmo musical al movimiento corporal integrando diferentes tipos de danza."
+          },
+          {
+            proyecto: "Proyecto 2 — Portafolio (5 pts + 5 pts Folder completo)",
+            detalle: "Mapa conceptual 'Clasificación de las danzas' + revisión del folder decorado, emplasticado e identificado."
+          }
+        ]
+      },
+      {
+        area: "Danza",
+        clase: 9,
+        fase: "Ensayo",
+        tema: "Ensayo 1 — Selección de la danza",
+        competencia: COMP_CUARTO_1,
+        indicador: IND_DANZA_2,
+        contenido: "Reconocimiento de las características, música y movimientos de la danza que se trabajará en el proyecto.",
+        habilidadesBlandas: [
+          "Escucha musical analítica",
+          "Compromiso con el proyecto colectivo",
+          "Disciplina y atención en filas de ensayo"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 2: Comenzar con un Fin en Mente",
+          explicacion: "Aplica al analizar la estructura completa de la pieza musical del proyecto y visualizar la meta de la presentación final desde el primer ensayo."
+        },
+        materiales: [
+          "Pista musical oficial del proyecto de danza",
+          "Bocina",
+          "Marcas de ubicación en el piso"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 12,
+            actividades: [
+              "<strong>Audición estructurada (7 min):</strong> Escuchan la pieza musical oficial identificando introducción, estrofas, coros y cierre.",
+              "<strong>Explicación (5 min):</strong> Características culturales/estilísticas de la danza seleccionada y reglas de disciplina en ensayos."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 15,
+            actividades: [
+              "<strong>\"Vocabulario de pasos base\":</strong> En filas frente a la docente, aprenden y practican de forma individual los 4 pasos fundamentales de la coreografía contando 8 tiempos."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 18,
+            actividades: [
+              "<strong>\"Montaje de la Introducción y Estrofa 1\":</strong> Ensayo grupal uniendo la entrada escénica con la primera secuencia de pasos al ritmo de la pista."
+            ]
+          },
+          {
+            nombre: "4. Plenaria",
+            tiempo: 10,
+            actividades: [
+              "Repaso verbal del nombre de cada paso aprendido y entrega de rúbrica de Ensayo 1 para archivar en el portafolio."
+            ]
+          }
+        ],
+        evaluacion: [
+          {
+            proyecto: "Proyecto 3 — Ensayos: Sesión 1 (4 pts de 25 pts)",
+            detalle: "Rúbrica de ensayo: reconoce la estructura musical y ejecuta los pasos base de la primera sección."
+          }
+        ]
+      },
+      {
+        area: "Danza",
+        clase: 10,
+        fase: "Ensayo",
+        tema: "Ensayo 2 — Práctica de movimientos y pasos",
+        competencia: COMP_CUARTO_1,
+        indicador: IND_DANZA_2,
+        contenido: "Repetición y coordinación de secuencias corporales de acuerdo con el ritmo musical.",
+        habilidadesBlandas: [
+          "Perseverancia y mejora continua",
+          "Autocontrol postural y precisión",
+          "Sincronización con el grupo"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 3: Poner Primero lo Primero",
+          explicacion: "Aplica al priorizar la limpieza técnica de pies y brazos antes de acelerar la ejecución con la pista musical completa."
+        },
+        materiales: [
+          "Pista musical oficial",
+          "Bocina",
+          "Cinta adhesiva para ejes de desplazamiento"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 10,
+            actividades: [
+              "<strong>Calentamiento articular y rítmico (5 min):</strong> Movilidad de cuello, hombros, torso, rodillas y tobillos.",
+              "<strong>Explicación (5 min):</strong> Importancia de la precisión en los cambios de peso y dirección de los pies."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 15,
+            actividades: [
+              "<strong>\"Secuencia del Coro y Estrofa 2\":</strong> Práctica detallada de los pasos del coro (giros, cruces y braceo) primero en tiempo lento y luego a velocidad real."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 20,
+            actividades: [
+              "<strong>\"Enlace de secuencias (Parte 1 + Parte 2)\":</strong> Ejecución grupal continua de la primera mitad de la coreografía cuidando que todos cambien de paso en el tiempo exacto."
+            ]
+          },
+          {
+            nombre: "4. Plenaria",
+            tiempo: 10,
+            actividades: [
+              "Autoevaluación rápida por filas (¿qué transición necesita más práctica?) y registro de rúbrica de Ensayo 2."
+            ]
+          }
+        ],
+        evaluacion: [
+          {
+            proyecto: "Proyecto 3 — Ensayos: Sesión 2 (4 pts de 25 pts)",
+            detalle: "Rúbrica de ensayo: coordina brazos y piernas siguiendo con precisión el pulso musical en las secuencias."
+          }
+        ]
+      },
+      {
+        area: "Danza",
+        clase: 11,
+        fase: "Ensayo",
+        tema: "Ensayo 3 — Ensayo de la coreografía",
+        competencia: COMP_CUARTO_2,
+        indicador: IND_DANZA_3,
+        contenido: "Práctica de pasos, movimientos y expresiones corporales de la danza seleccionada.",
+        habilidadesBlandas: [
+          "Expresividad artística y proyección facial",
+          "Seguridad escénica",
+          "Compañerismo y motivación mutua"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 1: Ser Proactivo",
+          explicacion: "Aplica cuando cada alumno asume la responsabilidad de proyectar alegría, energía y postura elegante sin esperar a que la docente se lo recuerde."
+        },
+        materiales: [
+          "Pista musical oficial",
+          "Bocina",
+          "Accesorios de ensayo (pañuelos, sombreros o faldas según la danza)"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 10,
+            actividades: [
+              "<strong>Calentamiento expresivo (5 min):</strong> Ejercicios de postura erguida, apertura de pecho y sonrisa escénica.",
+              "<strong>Explicación (5 min):</strong> Diferencia entre marcar pasos mecánicamente y bailar con intención expresiva."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 15,
+            actividades: [
+              "<strong>\"Montaje del cierre coreográfico\":</strong> Aprendizaje y práctica individual de la secuencia final y pose de remate."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 20,
+            actividades: [
+              "<strong>\"Ensayo completo por bloques expresivos\":</strong> Practican toda la coreografía integrando la intención gestual, manejo de accesorios y energía en cada frase musical."
+            ]
+          },
+          {
+            nombre: "4. Plenaria",
+            tiempo: 10,
+            actividades: [
+              "Retroalimentación positiva entre filas destacando actitud y expresión; archivo de rúbrica de Ensayo 3."
+            ]
+          }
+        ],
+        evaluacion: [
+          {
+            proyecto: "Proyecto 3 — Ensayos: Sesión 3 (4 pts de 25 pts)",
+            detalle: "Rúbrica de ensayo: ejecuta la secuencia completa incorporando expresión corporal, postura y estilo."
+          }
+        ]
+      },
+      {
+        area: "Danza",
+        clase: 12,
+        fase: "Ensayo",
+        tema: "Ensayo 4 — Coordinación e integración de la danza",
+        competencia: COMP_CUARTO_3,
+        indicador: IND_DANZA_4,
+        contenido: "Práctica de secuencias, desplazamientos, ritmo y organización grupal.",
+        habilidadesBlandas: [
+          "Orientación espacial y visión periférica",
+          "Trabajo en equipo y sincronización",
+          "Respeto por las líneas y distancias"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 6: Sinergizar",
+          explicacion: "Aplica en el diseño de formaciones y cruces grupales, donde el desplazamiento ordenado de cada integrante permite que las figuras coreográficas se vean limpias y simétricas."
+        },
+        materiales: [
+          "Pista musical oficial",
+          "Bocina",
+          "Marcas de colores en el piso para formaciones (filas, diagonales, círculo)"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 10,
+            actividades: [
+              "<strong>Dinámica espacial (5 min) — \"Transiciones relámpago\":</strong> Practican cambiar de dos filas a un círculo en 8 tiempos exactos.",
+              "<strong>Explicación (5 min):</strong> Cómo mantener las ventanas visuales (no tapar al compañero de atrás) y alinear filas."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 12,
+            actividades: [
+              "<strong>\"Mapa de mis desplazamientos\":</strong> Cada estudiante recorre sus trayectorias personales de cambio de formación contando los pasos exactos."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 23,
+            actividades: [
+              "<strong>\"Integración coreográfica con formaciones\":</strong> Ensayo grupal ejecutando todos los pasos junto con los desplazamientos y cambios de formación al ritmo de la música."
+            ]
+          },
+          {
+            nombre: "4. Plenaria",
+            tiempo: 10,
+            actividades: [
+              "Revisión de puntos de referencia en el escenario y registro de rúbrica de Ensayo 4."
+            ]
+          }
+        ],
+        evaluacion: [
+          {
+            proyecto: "Proyecto 3 — Ensayos: Sesión 4 (4 pts de 25 pts)",
+            detalle: "Rúbrica de ensayo: ejecuta desplazamientos y formaciones grupales manteniendo distancias y sincronización."
+          }
+        ]
+      },
+      {
+        area: "Danza",
+        clase: 13,
+        fase: "Ensayo",
+        tema: "Ensayo 5 — Ensayo general",
+        competencia: COMP_CUARTO_1,
+        indicador: IND_DANZA_2,
+        contenido: "Práctica completa de la coreografía, coordinación de movimientos, posiciones y desplazamientos.",
+        habilidadesBlandas: [
+          "Concentración sostenida y resistencia física",
+          "Resolución serena de imprevistos en escena",
+          "Responsabilidad colectiva"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 3: Poner Primero lo Primero",
+          explicacion: "Aplica al mantener la concentración total durante la pasada completa sin detenerse, priorizando la continuidad y el trabajo en equipo."
+        },
+        materiales: [
+          "Pista musical oficial",
+          "Bocina",
+          "Utilería y accesorios completos de ensayo"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 10,
+            actividades: [
+              "<strong>Calentamiento general (5 min):</strong> Activación muscular completa y respiración de enfoque.",
+              "<strong>Explicación (5 min):</strong> Protocolo de <em>ensayo general</em>: entrada en silencio, ejecución ininterrumpida aunque ocurra un pequeño error y saludo final."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 10,
+            actividades: [
+              "<strong>\"Visualización y preparación de entrada\":</strong> Cada alumno verifica su accesorio, su fila de ingreso y repasa mentalmente los cambios de formación."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 25,
+            actividades: [
+              "<strong>\"Pasada general completa (Toma 1 y Toma 2)\":</strong> Ejecución íntegra de la coreografía de principio a fin, cronometrando tiempos de entrada, desplazamientos, pose final y saludo."
+            ]
+          },
+          {
+            nombre: "4. Plenaria",
+            tiempo: 10,
+            actividades: [
+              "Análisis grupal de los aciertos del ensayo general y archivo de rúbrica de Ensayo 5."
+            ]
+          }
+        ],
+        evaluacion: [
+          {
+            proyecto: "Proyecto 3 — Ensayos: Sesión 5 / Ensayo General (4 pts de 25 pts)",
+            detalle: "Rúbrica de ensayo: completa la coreografía sin interrupciones coordinando movimientos, posiciones y desplazamientos."
+          }
+        ]
+      },
+      {
+        area: "Danza",
+        clase: 14,
+        fase: "Ensayo",
+        tema: "Ensayo 6 — Preparación final del proyecto artístico",
+        competencia: COMP_CUARTO_3,
+        indicador: IND_DANZA_4,
+        contenido: "Repaso de la coreografía, coordinación grupal y organización de los últimos detalles de la presentación.",
+        habilidadesBlandas: [
+          "Autoestima y confianza escénica",
+          "Gestión positiva de emociones previas a una presentación",
+          "Orgullo por el logro colectivo"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 7: Afilar la Sierra",
+          explicacion: "Aplica en el pulido final y cuidado integral del cuerpo, la energía y la actitud positiva para llegar en óptimas condiciones a la presentación final."
+        },
+        materiales: [
+          "Pista musical oficial",
+          "Bocina",
+          "Hoja informativa de logística/vestuario para la presentación final"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 10,
+            actividades: [
+              "<strong>Activación y enfoque (5 min):</strong> Estiramiento suave y dinámica de cohesión grupal.",
+              "<strong>Explicación (5 min):</strong> Repaso de últimos detalles escénicos: mirada al público, sonrisa constante y salida ordenada."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 10,
+            actividades: [
+              "<strong>\"Pulido de detalles personales\":</strong> Cada estudiante repasa el paso o transición que identificó como reto personal."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 25,
+            actividades: [
+              "<strong>\"Presentación de pre-estreno en aula\":</strong> Ejecución final pulida de toda la danza con máxima energía, sincronización grupal y venia de cierre."
+            ]
+          },
+          {
+            nombre: "4. Plenaria",
+            tiempo: 10,
+            actividades: [
+              "Entrega de rúbrica de Ensayo 6 (completa los 25 pts de Ensayos), verificación final del portafolio completo y recordatorio de fecha de Presentación Final."
+            ]
+          }
+        ],
+        evaluacion: [
+          {
+            proyecto: "Proyecto 3 — Ensayos: Sesión 6 (5 pts de 25 pts)",
+            detalle: "Rúbrica final de ensayos: precisión, coordinación grupal, energía escénica y cierre ordenado."
+          },
+          {
+            proyecto: "Proyecto 4 — Presentación Final (25 pts — Fecha posterior)",
+            detalle: "Puesta en escena final de la coreografía frente al público (evaluada fuera de las 14 clases)."
+          }
+        ]
+      }
+    ];
+
+    const state = {
+      danzaSelected: 1,
+      danzaShowAll: false
+    };
+
+    function renderLessonCard(plan, totalClases, showNavControls = true) {
+      const isEnsayo = plan.fase === "Ensayo";
+      const phaseBadgeClass = isEnsayo
+        ? "bg-[#FACC15] text-[#15368A]"
+        : "bg-blue-100 text-[#15368A] border border-blue-200";
+
+      const areaKey = plan.area.toLowerCase();
+
+      const momentosHtml = plan.momentos.map((m, idx) => {
+        const listItems = m.actividades.map(act => `<li class="leading-relaxed">${act}</li>`).join('');
+        return `
+          <tr class="${idx % 2 === 1 ? 'bg-slate-50/70' : 'bg-white'} hover:bg-blue-50/30 transition">
+            <td class="py-3.5 px-4 border-r border-slate-200 align-top w-56 sm:w-64">
+              <div class="font-extrabold text-[#15368A] text-xs sm:text-sm">${m.nombre}</div>
+              <button type="button" onclick="resetTimer(${m.tiempo})" class="no-print mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded bg-blue-50 text-[#3B66B3] hover:bg-[#15368A] hover:text-[#FACC15] transition cursor-pointer" title="Cargar ${m.tiempo} min en el reloj superior">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                ${m.tiempo} min
+              </button>
+              <span class="hidden print:inline-block mt-1 text-xs font-bold text-slate-600">${m.tiempo} min</span>
+            </td>
+            <td class="py-3.5 px-4 align-top text-xs sm:text-sm text-slate-700">
+              <ul class="list-disc pl-4 space-y-1.5">
+                ${listItems}
+              </ul>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const materialesHtml = plan.materiales.map(mat => `
+        <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#15368A] mt-2 flex-shrink-0"></span>
+          <span>${mat}</span>
+        </li>
+      `).join('');
+
+      const evalHtml = plan.evaluacion.map(ev => `
+        <div class="bg-white border border-slate-200 border-l-4 border-l-[#FACC15] rounded-lg p-3">
+          <div class="text-xs font-extrabold italic uppercase text-[#15368A] mb-1">${ev.proyecto}</div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${ev.detalle}</p>
+        </div>
+      `).join('');
+
+      const habilidadesHtml = (plan.habilidadesBlandas || []).map(hab => `
+        <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#3B66B3] mt-2 flex-shrink-0"></span>
+          <span>${hab}</span>
+        </li>
+      `).join('');
+
+      const coveyHtml = plan.habitoCovey ? `
+        <div class="bg-white border border-slate-200 border-l-4 border-l-[#15368A] rounded-lg p-3.5 flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-1.5 bg-[#15368A] text-[#FACC15] text-[11px] font-extrabold italic uppercase px-2.5 py-0.5 rounded mb-1.5">
+              <span>${plan.habitoCovey.titulo}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <strong class="text-[#15368A]">¿Por qué aplica?</strong> ${plan.habitoCovey.explicacion}
+            </p>
+          </div>
+        </div>
+      ` : '';
+
+      const navFooterHtml = showNavControls ? `
+        <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between gap-3 no-print">
+          <button
+            type="button"
+            onclick="selectClase('${areaKey}', ${plan.clase - 1})"
+            ${plan.clase === 1 ? 'disabled' : ''}
+            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold italic flex items-center gap-1.5 transition ${plan.clase === 1 ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-[#3B66B3] hover:bg-[#15368A] text-white cursor-pointer shadow-2xs'}"
+          >
+            ← Clase Anterior
+          </button>
+          <span class="text-xs font-extrabold italic uppercase text-slate-500">
+            ${plan.area} • Clase ${plan.clase} de ${totalClases}
+          </span>
+          <button
+            type="button"
+            onclick="selectClase('${areaKey}', ${plan.clase + 1})"
+            ${plan.clase === totalClases ? 'disabled' : ''}
+            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold italic flex items-center gap-1.5 transition ${plan.clase === totalClases ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-[#15368A] hover:bg-[#0F2766] text-[#FACC15] cursor-pointer shadow-2xs'}"
+          >
+            Siguiente Clase →
+          </button>
+        </div>
+      ` : '';
+
+      return `
+        <article class="montano-card p-5 sm:p-7">
+          <!-- Cabecera de la Clase -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-slate-200 mb-5">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="bg-[#15368A] text-white text-xs font-extrabold italic uppercase px-3 py-1 rounded-md">
+                  ${plan.area.toUpperCase()} • CLASE ${plan.clase}
+                </span>
+                <span class="text-xs font-extrabold uppercase px-2.5 py-1 rounded-md ${phaseBadgeClass}">
+                  ${plan.fase}
+                </span>
+                <span class="text-xs font-bold text-slate-600 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-md">
+                  Duración: 55 minutos
+                </span>
+              </div>
+              <h3 class="text-lg sm:text-2xl font-extrabold text-[#15368A] tracking-tight">
+                ${plan.tema}
+              </h3>
+            </div>
+          </div>
+
+          <!-- Datos Curriculares Oficiales -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-3.5 mb-4">
+            <div class="bg-blue-50/60 border border-blue-200 border-l-4 border-l-[#15368A] rounded-lg p-3.5">
+              <div class="text-[11px] font-extrabold italic uppercase text-[#15368A] mb-1">Competencia</div>
+              <p class="text-xs sm:text-sm text-slate-800 font-medium leading-relaxed">${plan.competencia}</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-[#3B66B3] rounded-lg p-3.5">
+              <div class="text-[11px] font-extrabold italic uppercase text-[#3B66B3] mb-1">Indicador de Logro</div>
+              <p class="text-xs sm:text-sm text-slate-800 font-medium leading-relaxed">${plan.indicador}</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-[#FACC15] rounded-lg p-3.5">
+              <div class="text-[11px] font-extrabold italic uppercase text-[#15368A] mb-1">Contenido Dosificado</div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${plan.contenido}</p>
+            </div>
+          </div>
+
+          <!-- Formación Socioemocional: Habilidades Blandas y 7 Hábitos de Franklin Covey -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5 mb-5 bg-slate-50/90 border border-slate-200 rounded-xl p-4">
+            <div class="bg-white border border-slate-200 border-l-4 border-l-[#3B66B3] rounded-lg p-3.5">
+              <div class="flex items-center gap-1.5 text-[11px] font-extrabold italic uppercase text-[#15368A] mb-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#3B66B3]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <span>Competencias / Habilidades Blandas a Desarrollar</span>
+              </div>
+              <ul class="space-y-1">
+                ${habilidadesHtml}
+              </ul>
+            </div>
+            ${coveyHtml}
+          </div>
+
+          <!-- Materiales Necesarios -->
+          <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 mb-5">
+            <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold italic uppercase text-[#15368A] mb-2">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#15368A]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              </svg>
+              <span>Materiales Necesarios para la Clase</span>
+            </div>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5">
+              ${materialesHtml}
+            </ul>
+          </div>
+
+          <!-- Tabla de los 4 Momentos Metodológicos (55 minutos) -->
+          <div class="mb-5">
+            <h4 class="text-xs sm:text-sm font-extrabold italic uppercase text-[#15368A] mb-2.5 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#FACC15] border border-[#15368A]"></span>
+              Secuencia Didáctica — 4 Momentos Metodológicos (Total: 55 Minutos)
+            </h4>
+            <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-2xs">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-[#15368A] text-white text-xs uppercase italic">
+                    <th class="py-3 px-4 font-extrabold border-r border-white/15">Momento y Tiempo</th>
+                    <th class="py-3 px-4 font-extrabold text-[#FACC15]">Desarrollo de Actividades (Teoría y Práctica)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  ${momentosHtml}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Bloque de Evaluación y Proyecto Asignado -->
+          <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4">
+            <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold italic uppercase text-[#15368A] mb-2.5">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#15368A]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path d="M9 11l3 3L22 4"></path>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+              </svg>
+              <span>Evaluación, Evidencia e Instrumento (Vinculación a Proyectos de 25 pts)</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${evalHtml}
+            </div>
+          </div>
+
+          ${navFooterHtml}
+        </article>
+      `;
+    }
+
+    function renderSelectorBar(areaKey) {
+      const list = planesDanza;
+      const selected = state.danzaSelected;
+      const showAll = state.danzaShowAll;
+      const barEl = document.getElementById(`${areaKey}-selector-bar`);
+
+      barEl.innerHTML = list.map(item => {
+        const isSelected = !showAll && item.clase === selected;
+        const isEnsayo = item.fase === 'Ensayo';
+        let btnClass = '';
+
+        if (isSelected) {
+          btnClass = 'bg-[#15368A] text-[#FACC15] border-2 border-[#15368A] shadow-sm';
+        } else if (isEnsayo) {
+          btnClass = 'bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300';
+        } else {
+          btnClass = 'bg-slate-50 hover:bg-blue-50 text-[#15368A] border border-slate-200';
+        }
+
+        return `
+          <button
+            type="button"
+            onclick="selectClase('${areaKey}', ${item.clase})"
+            class="p-2.5 rounded-xl text-left transition cursor-pointer flex flex-col justify-between ${btnClass}"
+          >
+            <div class="flex items-center justify-between w-full mb-0.5">
+              <span class="text-xs font-extrabold italic uppercase">Clase ${item.clase}</span>
+              <span class="text-[10px] font-bold px-1.5 py-0.2 rounded ${isSelected ? 'bg-[#FACC15] text-[#15368A]' : (isEnsayo ? 'bg-amber-200/80 text-amber-900' : 'bg-blue-100 text-[#15368A]')}">
+                ${item.fase}
+              </span>
+            </div>
+            <span class="text-[11px] font-medium line-clamp-1 ${isSelected ? 'text-white' : 'text-slate-600'}">
+              ${item.tema}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderAreaPlans(areaKey) {
+      const list = planesDanza;
+      const selected = state.danzaSelected;
+      const showAll = state.danzaShowAll;
+      const container = document.getElementById(`${areaKey}-plan-container`);
+      const allBtn = document.getElementById(`btn-all-${areaKey}`);
+
+      renderSelectorBar(areaKey);
+
+      if (showAll) {
+        allBtn.textContent = "Ver una clase a la vez";
+        allBtn.className = "text-xs font-bold px-3 py-1.5 rounded-lg bg-[#15368A] text-[#FACC15] transition cursor-pointer";
+        container.innerHTML = list.map(p => renderLessonCard(p, list.length, false)).join('');
+      } else {
+        allBtn.textContent = `Ver todas (${list.length} clases)`;
+        allBtn.className = "text-xs font-bold px-3 py-1.5 rounded-lg border border-[#15368A] text-[#15368A] hover:bg-blue-50 transition cursor-pointer";
+        const currentPlan = list.find(p => p.clase === selected) || list[0];
+        container.innerHTML = renderLessonCard(currentPlan, list.length, true);
+      }
+    }
+
+    function selectClase(areaKey, claseNum) {
+      const max = planesDanza.length;
+      if (claseNum < 1 || claseNum > max) return;
+
+      state.danzaSelected = claseNum;
+      state.danzaShowAll = false;
+      renderAreaPlans(areaKey);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleShowAll(areaKey) {
+      state.danzaShowAll = !state.danzaShowAll;
+      renderAreaPlans(areaKey);
+    }
+
+    function renderPrintAllView() {
+      const printContainer = document.getElementById('print-all-container');
+      const danzaHeader = `
+        <div class="bg-[#15368A] text-white px-5 py-3 rounded-xl font-extrabold italic uppercase text-base sm:text-lg tracking-wide">
+          SECCIÓN 1: PLANIFICACIÓN DIARIA DE DANZA — CUARTO PRIMARIA (CLASES 1 A 14)
+        </div>
+      `;
+      const evalHeader = `
+        <div class="bg-[#15368A] text-white px-5 py-3 rounded-xl font-extrabold italic uppercase text-base sm:text-lg tracking-wide mt-8">
+          SECCIÓN 2: DISTRIBUCIÓN DE EVALUACIÓN — DANZA (100 PTS)
+        </div>
+      `;
+      const recHeader = `
+        <div class="bg-[#15368A] text-white px-5 py-3 rounded-xl font-extrabold italic uppercase text-base sm:text-lg tracking-wide mt-8">
+          SECCIÓN 3: PLAN DE RECUPERACIÓN — DANZA (25 PTS POR PROYECTO)
+        </div>
+      `;
+
+      const danzaCards = planesDanza.map(p => renderLessonCard(p, planesDanza.length, false)).join('');
+      const evalDanzaClone = document.getElementById('view-evaluacion-danza').innerHTML;
+      const recDanzaClone = document.getElementById('rec-block-danza').outerHTML;
+
+      printContainer.innerHTML = danzaHeader + danzaCards + evalHeader + evalDanzaClone + recHeader + recDanzaClone;
+    }
+
+    function switchTab(tabName) {
+      const views = ['danza', 'evaluacion-danza', 'recuperacion', 'imprimir'];
+      views.forEach(v => {
+        const viewEl = document.getElementById(`view-${v}`);
+        const tabEl = document.getElementById(`tab-${v}`);
+        if (v === tabName) {
+          viewEl.classList.remove('hidden');
+          tabEl.classList.remove('tab-inactive');
+          tabEl.classList.add('tab-active');
+        } else {
+          viewEl.classList.add('hidden');
+          tabEl.classList.remove('tab-active');
+          tabEl.classList.add('tab-inactive');
+        }
+      });
+    }
+
+    let timerSeconds = 55 * 60;
+    let timerInterval = null;
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(timerSeconds / 60);
+      const secs = timerSeconds % 60;
+      const display = document.getElementById('timerDisplay');
+      display.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      if (timerSeconds <= 60 && timerSeconds > 0) {
+        display.classList.add('text-red-600');
+      } else {
+        display.classList.remove('text-red-600');
+      }
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timerToggleBtn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = 'Iniciar';
+      } else {
+        btn.textContent = 'Pausar';
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerDisplay();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = 'Iniciar';
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer(minutes) {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        document.getElementById('timerToggleBtn').textContent = 'Iniciar';
+      }
+      timerSeconds = minutes * 60;
+      updateTimerDisplay();
+    }
+
+    function toggleFullScreen() {
+      const btnText = document.getElementById('fullscreenText');
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().then(() => {
+          btnText.textContent = 'Salir Pantalla Completa';
+        }).catch(() => {});
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen().then(() => {
+            btnText.textContent = 'Pantalla Completa';
+          }).catch(() => {});
+        }
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      const btnText = document.getElementById('fullscreenText');
+      if (!document.fullscreenElement) {
+        btnText.textContent = 'Pantalla Completa';
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAreaPlans('danza');
+      renderPrintAllView();
+      updateTimerDisplay();
+    });
+  </script>
+</body>
+</html>
